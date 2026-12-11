@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALL — Conscious Actions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest-950:#12241C;
+    --forest-800:#1F3D2C;
+    --forest-700:#2A4F38;
+    --accent-green:#20B243;
+    --eco-green:#2e7d32;
+    --eco-green-light:#e8f5e9;
+    --eco-green-tint:#f4f7f4;
+    --accent-yellow:#F5B800;
+    --sand-050:#f9f8f3;
+    --sand-100:#EFEADA;
+    --sand-200:#E3DCC5;
+    --clay-600:#A6572E;
+    --clay-700:#8C4522;
+    --ink:#1B1B16;
+    --line: rgba(18,36,28,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand-050);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.15;
+    margin:0;
+    color:var(--forest-950);
+  }
+  p{margin:0 0 1em 0;}
+  a{color:inherit;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  /* Badge commun à toutes les sections */
+  .section-tag {
+    display: inline-block;
+    background-color: var(--eco-green-light);
+    color: var(--eco-green);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ---- Nav ---- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(249,248,243,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:1120px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .brand-mark{width:80px;height:44px;flex:none;}
+  .brand-text{font-family:'Fraunces',serif; font-weight:700; font-size:1.15rem; color:var(--forest-950); letter-spacing:0.01em;}
+  .brand-sub{display:block; font-family:'Work Sans',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.06em; color:var(--accent-green);}
+  nav.links{display:flex; gap: 28px; align-items:center;}
+  nav.links a{
+    text-decoration:none; color:var(--forest-800); font-size:0.92rem; font-weight:500;
+    border-bottom:1px solid transparent; padding-bottom:3px; transition:all .15s ease;
+  }
+  nav.links a:hover{border-color:var(--accent-green); transform: scale(1.05);}
+  .nav-cta{
+    background:var(--forest-950); color:var(--sand-050)!important; padding:9px 18px;
+    border-radius:20px; font-weight:600!important; border-bottom:none!important;
+  }
+  .nav-cta:hover{background:var(--eco-green);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--forest-950); margin:5px 0;}
+  @media(max-width:860px){
+    nav.links{
+      display:none; position:absolute; top:100%; left:0; right:0; background:var(--sand-050);
+      flex-direction:column; align-items:flex-start; gap:0; border-bottom:1px solid var(--line);
+    }
+    nav.links.open{display:flex;}
+    nav.links a{width:100%; padding:14px 28px; border-bottom:1px solid var(--line);}
+    .nav-cta{margin:14px 28px; width:auto!important;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---- Hero ---- */
+  .hero{padding:72px 0 40px;}
+  .hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  @media(max-width:900px){ .hero .wrap{grid-template-columns:1fr;} }
+  .eyebrow{font-size:0.82rem; font-weight:600; color:var(--eco-green); margin-bottom:18px;}
+  .hero h1{font-size:clamp(2.4rem, 5vw, 3.4rem); max-width:12ch;}
+  .hero .lede{font-size:1.1rem; max-width:42ch; margin-top:22px; color:var(--forest-800);}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:13px 26px; text-decoration:none; font-weight:600; font-size:0.94rem;
+    border-radius:25px; border:1px solid transparent; transition:all .2s ease; cursor:pointer;
+  }
+  .btn-primary{background:var(--eco-green); color:#ffffff;}
+  .btn-primary:hover{background:var(--forest-950); color:#ffffff;}
+  .btn-outline{border-color:var(--forest-950); color:var(--forest-950);}
+  .btn-outline:hover{background:var(--forest-950); color:var(--sand-050);}
+  .hero-art{width:100%; height:auto; border-radius:16px;}
+
+  /* ---- Motto strip ---- */
+  .motto{
+    background:var(--forest-950); color:var(--sand-100);
+    padding:26px 0; text-align:center;
+  }
+  .motto .wrap{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .motto p{margin:0; font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--sand-050);}
+  .motto .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-yellow);}
+
+  /* ---- About ---- */
+  .about-section {
+    padding: 60px 20px 40px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .about-card {
+    max-width: 1100px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid var(--eco-green);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+  }
+  .about-header h2 {
+    font-size: 2.3rem;
+    color: #1b1b1b;
+    margin: 0;
+  }
+  .about-logo-box {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-logo {
+    max-width: 150px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .about-content .lead-text {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    line-height: 1.6;
+    margin-top: 0;
+  }
+  .about-content .description {
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .features-grid {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .features-grid li {
+    background: var(--eco-green-tint);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--eco-green);
+    font-weight: 500;
+  }
+  .meta-box {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .meta-label {
+    font-weight: 700;
+    color: #333;
+    font-size: 0.95rem;
+  }
+  .meta-value {
+    color: var(--eco-green);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 768px) {
+    .about-card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 25px;
+    }
+  }
+
+  /* ---- Domains ---- */
+  .domains-section {
+    padding: 60px 20px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .domains-container {
+    max-width: 1100px;
+    width: 100%;
+  }
+  .domains-header {
+    margin-bottom: 40px;
+  }
+  .domains-header h2 {
+    font-size: 2.4rem;
+    color: #1b1b1b;
+    margin: 0 0 12px 0;
+    font-weight: 700;
+  }
+  .domains-header .subtitle {
+    font-size: 1.08rem;
+    color: #555;
+    max-width: 600px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+  }
+  .domain-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 0; /* Modifié : le padding passe dans .domain-body */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .icon-wrapper {
+    width: 100%;
+  height: 145px; /* Petite hauteur ajustable selon vos photos (ex: 130px à 160px) */
+  background-color: var(--eco-green-tint);
+  border-bottom: 1px solid #e2e8f0; /* Légère bordure de séparation */
+  overflow: hidden;
+  margin-bottom: 0;
+  }
+  .domain-card h3 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1b1b1b;
+    margin: 0 0 12px 0;
+    transition: color 0.3s ease;
+  }
+  .domain-card p {
+    font-size: 0.96rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .domain-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(46, 125, 50, 0.12);
+    border-color: var(--eco-green);
+  }
+
+.icon-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recadre proprement l'image sans la déformer */
+  display: block;
+  transition: transform 0.4s ease;
+  }
+  /* Nouveau conteneur pour le texte (titre + paragraphe) */
+.domain-body {
+  padding: 24px 28px 30px;
+}
+
+/* Zoom léger sur la photo au survol de la carte */
+.domain-card:hover .icon-wrapper img {
+  transform: scale(1.06);
+}
+  .domain-card:hover h3 {
+    color: var(--eco-green);
+  }
+  @media (max-width: 600px) {
+    .domains-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---- Projects ---- */
+  .projects-section {
+    padding: 60px 20px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .projects-container {
+    max-width: 1100px;
+    width: 100%;
+  }
+  .projects-header {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: end;
+    margin-bottom: 45px;
+  }
+  .projects-header h2 {
+    font-size: 2.4rem;
+    color: #1b1b1b;
+    margin: 0;
+    font-weight: 700;
+  }
+  .projects-header .header-right p {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .project-row {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid var(--eco-green);
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: grid;
+    grid-template-columns: 165px 1fr auto;
+    gap: 25px;
+    align-items: center;
+  }
+  .cat-badge {
+    display: inline-block;
+    background-color: var(--eco-green-tint);
+    color: var(--eco-green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  .project-details h3 {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 1.25rem;
+    color: #1b1b1b;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+  }
+  .project-details p {
+    font-size: 0.96rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 580px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--sand-050);
+    border: 1px solid #e2e8f0;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--eco-green);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  @media (max-width: 900px) {
+    .projects-header {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    .project-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 24px;
+    }
+    .status-pill {
+      width: fit-content;
+    }
+  }
+ 
+  /* ---- Achievements (Chiffres clés) ---- */
+  .achievements{
+    background: var(--forest-950);
+    color: var(--sand-100);
+    padding: 80px 20px;
+  }
+  .achievements h2{
+    color: #ffffff;
+    font-size: 2.3rem;
+    margin-bottom: 40px;
+  }
+  .stat-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media(max-width:860px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:500px){ .stat-grid{grid-template-columns:1fr;} }
+  .stat{
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:2.5rem;
+    color:var(--accent-yellow);
+    font-weight:700;
+  }
+  .stat .label{
+    font-size:0.92rem;
+    color:#e2e8f0;
+    margin-top:6px;
+  }
+
+  /* ---- Products (Harmonisé) ---- */
+  .products-section {
+    padding: 70px 20px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .products-container {
+    max-width: 1100px;
+    width: 100%;
+  }
+  .products-head {
+    margin-bottom: 45px;
+  }
+  .products-head h2 {
+    font-size: 2.4rem;
+    color: #1b1b1b;
+    margin: 0 0 12px 0;
+    font-weight: 700;
+  }
+  .products-head p {
+    font-size: 1.05rem;
+    color: #555;
+    max-width: 600px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 25px;
+  }
+  .product-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(46, 125, 50, 0.1);
+    border-color: var(--eco-green);
+  }
+  .product-thumb {
+    height: 190px; /* Hauteur idéale pour mettre en valeur un produit */
+    background: var(--eco-green-tint);
+    border-bottom: 1px solid #edf2f7;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Remplit tout le rectangle proprement */
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-thumb img {
+    transform: scale(1.06); /* Zoom fluide au survol de la carte produit */
+  }
+  .product-info {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .product-cat {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--eco-green);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .product-info h3 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #1b1b1b;
+    margin: 0 0 10px 0;
+  }
+  .product-info p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0 0 22px 0;
+    flex: 1;
+  }
+  .product-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--eco-green-tint);
+    color: var(--eco-green);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    width: fit-content;
+  }
+  .product-order:hover {
+    background-color: var(--eco-green);
+    color: #ffffff;
+  }
+
+  /* ---- Give / Faire un don (Harmonisé) ---- */
+  .give-section {
+    padding: 70px 20px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .give-card-wrapper {
+    max-width: 1100px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid var(--eco-green);
+    border-radius: 16px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media(max-width:860px){
+    .give-card-wrapper {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 28px;
+    }
+  }
+  .give-text h2 {
+    font-size: 2.3rem;
+    color: #1b1b1b;
+    margin: 0 0 16px 0;
+  }
+  .give-lede {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .give-box {
+    background: var(--sand-050);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 30px;
+  }
+  .give-box h3 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--eco-green);
+    margin: 0 0 18px 0;
+  }
+  .give-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+  }
+  .give-row:last-of-type {
+    border-bottom: none;
+  }
+  .give-row .k {
+    color: #666;
+    font-weight: 500;
+  }
+  .give-row .v {
+    font-weight: 700;
+    color: #1b1b1b;
+    text-align: right;
+  }
+  .give-box .btn {
+    margin-top: 22px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ---- Contact (Harmonisé) ---- */
+  .contact-section {
+    padding: 70px 20px 90px;
+    background-color: var(--sand-050);
+    display: flex;
+    justify-content: center;
+  }
+  .contact-container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 45px;
+    align-items: start;
+  }
+  @media(max-width:860px){
+    .contact-container {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+  }
+  .contact-info-side h2 {
+    font-size: 2.3rem;
+    color: #1b1b1b;
+    margin: 0 0 14px 0;
+  }
+  .contact-lede {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 28px 0;
+  }
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-detail .row {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--eco-green-tint);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-detail .row .k {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--eco-green);
+    margin-bottom: 2px;
+  }
+  .contact-detail .row .v {
+    font-size: 0.95rem;
+    color: #1b1b1b;
+    font-weight: 500;
+  }
+
+  /* Carte Formulaire Contact */
+  .contact-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  }
+  @media(max-width:560px){
+    .contact-form-card { padding: 24px; }
+  }
+  form.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width:560px){ .form-row{grid-template-columns:1fr;} }
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 6px;
+  }
+  input, textarea, select {
+    width: 100%;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    background: var(--sand-050);
+    color: var(--ink);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--eco-green);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+  }
+  textarea {
+    min-height: 125px;
+    resize: vertical;
+  }
+  .form-note {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: -4px 0 0 0;
+  }
+  .form-status {
+    font-size: 0.88rem;
+    font-weight: 600;
+    min-height: 1.2em;
+    margin: 0;
+  }
+  .form-status.ok { color: var(--eco-green); }
+
+  /* ---- Footer ---- */
+  footer{background:var(--forest-950); color:var(--sand-100); padding:56px 0 28px;}
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; padding-bottom:36px; border-bottom:1px solid rgba(247,244,233,0.18);}
+  @media(max-width:760px){ .footer-top{grid-template-columns:1fr; gap:28px;} }
+  .footer-top h4{font-family:'Work Sans',sans-serif; font-weight:700; font-size:0.82rem; letter-spacing:0.03em; color:var(--accent-yellow); margin-bottom:14px;}
+  .footer-top p, .footer-top a{font-size:0.88rem; color:var(--sand-100); opacity:0.9; text-decoration:none;}
+  .footer-top a:hover{color:var(--accent-green);}
+  .footer-top ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .footer-brand{font-family:'Fraunces',serif; font-size:1.2rem; font-weight:700; color:var(--sand-050); margin-bottom:8px;}
+  .footer-bottom{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:22px; font-size:0.78rem; opacity:0.7;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#accueil">
+     <img src="images/Call-01.png" alt="call-logo" class="brand-mark">
+      <span>
+        <span class="brand-text">CALL</span>
+        <span class="brand-sub">CONSCIOUS ACTIONS FOR A LIVEABLE LAND</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" onclick="document.querySelector('.links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links">
+      <a href="#apropos">À propos</a>
+      <a href="#domaines">Domaines</a>
+      <a href="#projets">Projets</a>
+      <a href="#produits">Produits</a>
+      <a href="#don" class="nav-cta">Faire un don</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">CALL Sarl · Goma, Nord-Kivu, RDC</p>
+        <h1>Des actions conscientes, pour une terre habitable.</h1>
+        <p class="lede">CALL agit à l'intersection de l'agriculture durable, des énergies renouvelables et de l'innovation environnementale — pour un Nord-Kivu qui nourrit ses habitants sans épuiser sa terre.</p>
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn-primary">Découvrir nos projets</a>
+          <a href="#don" class="btn btn-outline">Soutenir CALL</a>
+        </div>
+      </div>
+      <img src="images/livableLand.png" alt="illustration earth" class="hero-art">
+    </div>
+  </section>
+
+  <div class="motto">
+    <div class="wrap">
+      <p>« Innovate today, preserve tomorrow »</p>
+      <span class="dot"></span>
+      <p style="color:var(--sand-100); font-style:normal; font-size:0.92rem; opacity:0.85;">Notre Devise</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="apropos">
+    <div class="about-card">
+      <div class="about-header">
+        <span class="section-tag">À Propos</span>
+        <h2>Qui sommes-nous ?</h2>
+        <div class="about-logo-box">
+          <img src="images/Call-06.png" alt="Logo CALL Sarl" class="about-logo">
+        </div>
+      </div>
+      
+      <div class="about-content">
+        <p class="lead-text">
+          <strong>CALL — Conscious Actions for a Liveable Land</strong> est une société à responsabilité limitée (Sarl) de droit congolais, fondée à Goma.
+        </p>
+        
+        <p class="description">
+          Notre objet social couvre un large éventail d'initiatives engagées au service du développement du Nord-Kivu :
+        </p>
+  
+        <ul class="features-grid">
+          <li>🌱 Agriculture durable & produits agro-pastoraux</li>
+          <li>🔋 Production d'énergies renouvelables</li>
+          <li>💡 Innovation technologique & protection de l'environnement</li>
+          <li>📦 Importation d'intrants agricoles & produits vétérinaires</li>
+        </ul>
+        
+        <div class="meta-box">
+          <span class="meta-label">Dénomination officielle :</span>
+          <span class="meta-value">CONSCIOUS ACTIONS FOR A LIVEABLE LAND Sarl</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINS -->
+  <section class="domains-section" id="domaines">
+    <div class="domains-container">
+      <div class="domains-header">
+        <span class="section-tag">Périmètre d'intervention</span>
+        <h2>Nos domaines d'action</h2>
+        <p class="subtitle">
+          Nos champs d'intervention couvrent l'ensemble de la chaîne — de la terre à l'énergie.
+        </p>
+      </div>
+  
+      <div class="domains-grid">
+        <!-- Domaine 1 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/agricult.jpg" alt="Agriculture durable">
+          </div>
+          <div class="domain-body">
+            <h3>Agriculture durable</h3>
+            <p>Pratique, transformation et commercialisation de produits agro-pastoraux et agroalimentaires, dans le respect de la législation congolaise.</p>
+          </div>
+        </div>
+  
+        <!-- Domaine 2 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/renewable.jpg" alt="Énergies renouvelables">
+          </div>
+          <div class="domain-body">
+            <h3>Énergies renouvelables</h3>
+            <p>Production et commercialisation de solutions énergétiques écologiques adaptées aux réalités locales.</p>
+          </div>
+        </div>
+  
+        <!-- Domaine 3 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/eolienne.jpg" alt="Innovation environnementale">
+          </div>
+          <div class="domain-body">
+            <h3>Innovation environnementale</h3>
+            <p>Conception et déploiement d'innovations technologiques au service du développement et de la protection de l'environnement.</p>
+          </div>
+        </div>
+  
+        <!-- Domaine 4 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/consult.jpg" alt="Expertise et services">
+          </div>
+          <div class="domain-body">
+            <h3>Expertise & services</h3>
+            <p>Accompagnement technique dans les domaines agropastoral, environnemental et énergétique.</p>
+          </div>
+        </div>
+  
+        <!-- Domaine 5 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/ferme.jpg" alt="Intrants et produits vétérinaires">
+          </div>
+          <div class="domain-body">
+            <h3>Intrants & produits vétérinaires</h3>
+            <p>Importation et commercialisation d'intrants agricoles, de produits vétérinaires et de leurs dérivés.</p>
+          </div>
+        </div>
+  
+        <!-- Domaine 6 -->
+        <div class="domain-card">
+          <div class="icon-wrapper">
+            <img src="images/durablDev.jpg" alt="Développement durable">
+          </div>
+          <div class="domain-body">
+            <h3>Développement durable</h3>
+            <p>Toute activité complémentaire favorisant un développement respectueux des communautés et des ressources.</p>
+          </div>
+        </div>
+      </div>
+
+  <!-- PROJECTS -->
+  <section class="projects-section" id="projets">
+    <div class="projects-container">
+      <div class="projects-header">
+        <div class="header-left">
+          <span class="section-tag">Nos réalisations</span>
+          <h2>Nos projets</h2>
+        </div>
+        <div class="header-right">
+          <p>
+            Un aperçu de nos initiatives concrètes sur le terrain pour transformer durablement notre environnement et soutenir les communautés du Nord-Kivu.
+          </p>
+        </div>
+      </div>
+  
+      <div class="projects-list">
+        <div class="project-row">
+          <div class="project-category">
+            <span class="cat-badge">Agriculture</span>
+          </div>
+          <div class="project-details">
+            <h3>Champs-écoles pour l'agriculture durable</h3>
+            <p>Formation de coopératives locales aux pratiques agro-écologiques et à la transformation post-récolte.</p>
+          </div>
+          <div class="project-meta">
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              En cours — Nord-Kivu
+            </span>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-category">
+            <span class="cat-badge">Énergie / WaSHa</span>
+          </div>
+          <div class="project-details">
+            <h3>Production de briquettes écologiques</h3>
+            <p>Fabrication de combustibles alternatifs pour lutter contre la déforestation et proposer une énergie de cuisson propre.</p>
+          </div>
+          <div class="project-meta">
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              Actif — Goma
+            </span>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="project-category">
+            <span class="cat-badge">Environnement</span>
+          </div>
+          <div class="project-details">
+            <h3>Pépinières & Reboisement urbain</h3>
+            <p>Production de plants d'arbres et campagnes de reverdissement des espaces urbains et péri-urbains de Goma.</p>
+          </div>
+          <div class="project-meta">
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              En développement — Kyeshero
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="achievements">
+    <div class="wrap">
+      <span class="section-tag" style="background:rgba(46, 125, 50, 0.25); color:#81c784;">Impact</span>
+      <h2>Nos chiffres clés</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">7</div><div class="label">associés fondateurs engagés</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">domaines d'intervention actifs</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">siège social à Goma</div></div>
+        <div class="stat"><div class="num">99</div><div class="label">ans de projet, dès la fondation</div></div>
+      </div>
+      <p style="margin-top:32px; max-width:56ch; opacity:0.8; font-size:0.9rem;">Chiffres mis à jour au fil de nos réalisations concrètes : hectares accompagnés, briquettes produites, arbres plantés et foyers équipés.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="produits">
+    <div class="products-container">
+      <div class="products-head">
+        <span class="section-tag">Catalogue</span>
+        <h2>Nos produits</h2>
+        <p>Une sélection de nos produits et services agro-pastoraux, agroalimentaires et énergétiques. Cliquez sur « Commander » pour nous écrire directement.</p>
+      </div>
+        <div class="product-grid">
+          <!-- Produit 1 -->
+          <div class="product-card">
+            <div class="product-thumb">
+              <img src="images/jardPotager.jpeg" alt="Produits agroalimentaires locaux">
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Agroalimentaire</span>
+              <h3>Produits agroalimentaires locaux</h3>
+              <p>Denrées transformées issues de nos filières agro-pastorales locales, cultivées dans le respect de l'environnement.</p>
+              <a class="product-order" href="#contact">Commander →</a>
+            </div>
+          </div>
+  
+          <!-- Produit 2 -->
+          <div class="product-card">
+            <div class="product-thumb">
+              <img src="images/brikett1.jpeg" alt="Kits énergie solaire et briquettes écologiques">
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Énergie propre</span>
+              <h3>Kits énergie solaire & briquettes</h3>
+              <p>Solutions énergétiques renouvelables et briquettes écologiques WaSHa pour foyers et petites structures.</p>
+              <a class="product-order" href="#contact">Commander →</a>
+            </div>
+          </div>
+  
+          <!-- Produit 3 -->
+          <div class="product-card">
+            <div class="product-thumb">
+              <img src="images/intrantAgri.jpg" alt="Intrants agricoles et produits vétérinaires">
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Intrants & Vétérinaire</span>
+              <h3>Intrants agricoles & produits vétérinaires</h3>
+              <p>Semences sélectionnées, engrais organiques, intrants et produits vétérinaires distribués par CALL.</p>
+              <a class="product-order" href="#contact">Commander →</a>
+            </div>
+          </div>
+        </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="give-section" id="don">
+    <div class="give-card-wrapper">
+      <div class="give-text">
+        <span class="section-tag">Contribution</span>
+        <h2>Faire un don</h2>
+        <p class="give-lede">Chaque contribution soutient nos actions pour une agriculture durable, une énergie propre et une terre préservée pour les générations futures.</p>
+      </div>
+      <div class="give-box">
+        <h3>Coordonnées de virement</h3>
+        <div class="give-row"><span class="k">Bénéficiaire</span><span class="v">CALL SARL</span></div>
+        <div class="give-row"><span class="k">Banque</span><span class="v">FIRST-BANK</span></div>
+        <div class="give-row"><span class="k">N° de compte</span><span class="v">Appuyer sur le bouton en dessous pour obtenir les informations de depot</span></div>
+        <div class="give-row"><span class="k">Devise</span><span class="v">USD</span></div>
+        <a href="#contact" class="btn btn-primary">Nous contacter pour un don</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-info-side">
+        <span class="section-tag">Échanges</span>
+        <h2>Nous contacter</h2>
+        <p class="contact-lede">Une question, un projet, une commande ? Écrivez-nous, nous vous répondons rapidement.</p>
+        <div class="contact-detail">
+          <div class="row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="k">Siège social</span>
+              <span class="v">Goma, Nord-Kivu, République Démocratique du Congo</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <span class="k">Email</span>
+              <span class="v">callsarl2010@gmail.com</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <span class="k">Téléphone</span>
+              <span class="v">+243 978 110 835, +243 831 694 052</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div>
+              <label for="fname">Nom complet</label>
+              <input id="fname" name="fname" type="text" placeholder="Ex. Jean Kasereka" required>
+            </div>
+            <div>
+              <label for="femail">Email</label>
+              <input id="femail" name="femail" type="email" placeholder="exemple@email.com" required>
+            </div>
+          </div>
+          <div>
+            <label for="fsubject">Sujet</label>
+            <select id="fsubject" name="fsubject">
+              <option>Information générale</option>
+              <option>Commande de produits</option>
+              <option>Don / partenariat</option>
+              <option>Proposition de projet</option>
+            </select>
+          </div>
+          <div>
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" name="fmessage" placeholder="Écrivez votre message ici..." required></textarea>
+          </div>
+          <p class="form-note">Ce formulaire ouvre votre messagerie avec le message prérempli — aucune donnée n'est envoyée à un serveur.</p>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Envoyer le message</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">CALL SARL</div>
+        <p>Conscious Actions for a Liveable Land. Société à Responsabilité Limitée régie par l'Acte Uniforme OHADA, siège social à Goma, RDC.</p>
+      </div>
+      <div>
+        <h4>NAVIGATION</h4>
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#domaines">Domaines</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#produits">Produits</a></li>
+          <li><a href="#don">Faire un don</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <ul>
+          <li>callsarl2010@gmail.com</li>
+          <li>Goma, Nord-Kivu, RDC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> CALL SARL — Tous droits réservés.</span>
+      <span>Innovate today, preserve tomorrow.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fname').value.trim();
+    var email = document.getElementById('femail').value.trim();
+    var subject = document.getElementById('fsubject').value;
+    var message = document.getElementById('fmessage').value.trim();
+    var status = document.getElementById('formStatus');
+
+    if(!name || !email || !message){
+      status.textContent = 'Merci de remplir tous les champs.';
+      status.classList.remove('ok');
+      return;
+    }
+
+    var body = 'Nom: ' + name + '\nEmail: ' + email + '\n\n' + message;
+    var mailto = 'mailto:callsarl2010@gmail.com?subject=' + encodeURIComponent('[Site CALL] ' + subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    status.textContent = 'Votre messagerie va s\'ouvrir avec le message prérempli.';
+    status.classList.add('ok');
+  });
+
+  // Close mobile nav after clicking a link
+  document.querySelectorAll('nav.links a').forEach(function(link){
+    link.addEventListener('click', function(){
+      document.querySelector('nav.links').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
